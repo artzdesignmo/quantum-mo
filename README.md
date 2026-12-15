@@ -34,9 +34,9 @@ Quantum Mo is an **educational simulator of ideal qubits**. It runs the real lin
 
 Open `index.html` in any modern browser. That's it.
 
-## Part of OpenX
+## Part of Mountain Grey Lab
 
-Quantum Mo is Project 13 of the [OpenX series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
+Quantum Mo is Project 13 of the [Mountain Grey Lab series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
 
 ## Support
 
