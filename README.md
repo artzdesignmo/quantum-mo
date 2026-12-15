@@ -1,4 +1,4 @@
-# Quantum Mo — Pocket Quantum Circuit Lab
+# Quantum — Pocket Quantum Circuit Lab
 
 Drag quantum gates onto a 2-qubit circuit and watch superposition, phase and entanglement happen live — real state-vector math, running 100% in your browser. No backend, no API key, no build step.
 
