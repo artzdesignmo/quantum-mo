@@ -4,7 +4,7 @@ Drag quantum gates onto a 2-qubit circuit and watch superposition, phase and ent
 
 **Live demo:** https://artzdesignmo.github.io/quantum-mo/
 
-![Quantum Mo — Bell pair circuit with live Bloch spheres](screenshot.PNG)
+![Quantum — Bell pair circuit with live Bloch spheres](screenshot.PNG)
 
 ## Features
 
@@ -28,7 +28,7 @@ Drag quantum gates onto a 2-qubit circuit and watch superposition, phase and ent
 
 ## Honest framing
 
-Quantum Mo is an **educational simulator of ideal qubits**. It runs the real linear algebra — but it is not a real quantum computer, and it never claims to be. (Concept demo per project policy: no real-function claims.)
+Quantum is an **educational simulator of ideal qubits**. It runs the real linear algebra — but it is not a real quantum computer, and it never claims to be. (Concept demo per project policy: no real-function claims.)
 
 ## Run
 
@@ -36,7 +36,7 @@ Open `index.html` in any modern browser. That's it.
 
 ## Part of Mountain Grey Lab
 
-Quantum Mo is Project 13 of the [Mountain Grey Lab series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
+Quantum is Project 13 of the [Mountain Grey Lab series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
 
 ## Support
 

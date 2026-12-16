@@ -7,7 +7,7 @@
 <meta name="description" content="Drag gates onto a quantum circuit and watch superposition, phase and entanglement happen live. Real math, zero backend, runs offline.">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ============ Quantum Mo · theme system (Mountain Grey Lab spec: default silver, 3-way toggle, localStorage) ============ */
+/* ============ Quantum · theme system (Mountain Grey Lab spec: default silver, 3-way toggle, localStorage) ============ */
 :root{
   --r:14px;
 }
@@ -139,6 +139,13 @@ footer a{color:var(--accent)}
   .slots{left:46px}
   #hero{padding-top:30px}
 }
+.proChip::after{content:"PRO";margin-left:6px;font-size:9px;font-weight:700;letter-spacing:.5px;border:1px solid currentColor;border-radius:4px;padding:1px 4px;vertical-align:2px;opacity:.75}
+body.mgl-pro .proChip::after{display:none}
+.gate{position:relative}
+.gate.proGate::after{content:"PRO";position:absolute;top:4px;right:4px;font-size:8px;font-weight:700;letter-spacing:.5px;border:1px solid currentColor;border-radius:4px;padding:1px 3px;opacity:.75;font-family:'Noto Sans TC',sans-serif}
+body.mgl-pro .gate.proGate::after{display:none}
+body:not(.mgl-pro) #learn .lcard p,body:not(.mgl-pro) #glossary .ggrid,body:not(.mgl-pro) #shots{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+body:not(.mgl-pro) #entWrap{filter:blur(4px);opacity:.6;user-select:none}
 .mgl-home{display:inline-flex;align-items:center;align-self:center;color:inherit;flex:none;line-height:0;pointer-events:auto;margin-right:10px}.mgl-home svg{height:24px;width:auto;display:block;fill:currentColor;stroke:none}
 </style>
 </head>
@@ -155,7 +162,7 @@ footer a{color:var(--accent)}
 </div>
 <div class="wrap">
   <section id="hero">
-    <h1><span class="q">Quantum</span> Mo</h1>
+    <h1><span class="q">Quantum</span></h1>
     <p data-en="Drag gates onto the circuit and watch superposition, phase and entanglement happen live — real quantum math, running 100% in your browser." data-zh="將閘拖入電路，即時睇住疊加、相位同糾纏發生——真正嘅量子數學，100% 喺你瀏覽器入面跑。">Drag gates onto the circuit and watch superposition, phase and entanglement happen live — real quantum math, running 100% in your browser.</p>
     <p class="fine" data-en="An educational simulator of ideal qubits (state-vector math). It is not a real quantum computer — and it never claims to be." data-zh="理想量子位元嘅教育模擬器（狀態向量數學）。佢唔係真正嘅量子電腦——亦從不聲稱係。">An educational simulator of ideal qubits (state-vector math). It is not a real quantum computer — and it never claims to be.</p>
   </section>
@@ -172,15 +179,15 @@ footer a{color:var(--accent)}
       <div id="presets"></div>
       <div id="circuit"></div>
       <div id="stepbar">
-        <button class="tbtn" id="playBtn">▶</button>
+        <button class="tbtn proChip" id="playBtn">▶</button>
         <input type="range" id="stepRange" min="0" max="0" value="0" step="1">
         <span id="stepLbl">0 / 0</span>
         <button class="tbtn" id="clearBtn" data-en="Clear" data-zh="清空">Clear</button>
       </div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button class="tbtn" id="diceBtn" data-en="🎲 Surprise me" data-zh="🎲 隨機電路">🎲 Surprise me</button>
+        <button class="tbtn proChip" id="diceBtn" data-en="🎲 Surprise me" data-zh="🎲 隨機電路">🎲 Surprise me</button>
         <button class="tbtn" id="linkBtn" data-en="🔗 Copy circuit link" data-zh="🔗 複製電路連結">🔗 Copy circuit link</button>
-        <button class="tbtn" id="jsonBtn" data-en="⬇ JSON" data-zh="⬇ JSON">⬇ JSON</button>
+        <button class="tbtn proChip" id="jsonBtn" data-en="⬇ JSON" data-zh="⬇ JSON">⬇ JSON</button>
       </div>
     </div>
 
@@ -201,32 +208,32 @@ footer a{color:var(--accent)}
         </div>
         <p style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6" data-en="Tip: when qubits entangle, each arrow shrinks — an arrowless qubit has no state of its own." data-zh="小貼士：量子位元糾纏嗰陣，支箭會縮細——冇箭即係冇咗獨立狀態。">Tip: when qubits entangle, each arrow shrinks — an arrowless qubit has no state of its own.</p>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="tbtn" id="pngBtn" data-en="⬇ Bloch PNG" data-zh="⬇ 布洛赫球 PNG">⬇ Bloch PNG</button>
+          <button class="tbtn proChip" id="pngBtn" data-en="⬇ Bloch PNG" data-zh="⬇ 布洛赫球 PNG">⬇ Bloch PNG</button>
         </div>
         <div id="entWrap">
           <div id="entBar"><i></i></div>
-          <div id="entLbl"><span data-en="Entanglement" data-zh="糾纏度">Entanglement</span><span id="entVal">0%</span></div>
+          <div id="entLbl"><span class="proChip" data-en="Entanglement" data-zh="糾纏度">Entanglement</span><span id="entVal">0%</span></div>
         </div>
       </div>
       <div class="card">
         <h3 data-en="Measure · 1000 shots" data-zh="測量 · 1000 次">Measure · 1000 shots</h3>
-        <button class="tbtn primary" id="shootBtn" data-en="▶ Run 1000 shots" data-zh="▶ 跑 1000 次">▶ Run 1000 shots</button>
+        <button class="tbtn primary proChip" id="shootBtn" data-en="▶ Run 1000 shots" data-zh="▶ 跑 1000 次">▶ Run 1000 shots</button>
         <div id="shots"></div>
       </div>
     </div>
   </section>
 
   <section id="learn">
-    <div class="lcard"><h3><span class="n">1</span><span data-en="Qubit" data-zh="量子位元">Qubit</span></h3>
+    <div class="lcard"><h3><span class="n">1</span><span class="proChip" data-en="Qubit" data-zh="量子位元">Qubit</span></h3>
       <p data-en="A qubit is not just 0 or 1 — it can be a blend of both at once. The arrow inside each Bloch sphere is the qubit's state: up means 0, down means 1, anywhere else means a true quantum blend." data-zh="量子位元唔只係 0 或 1——佢可以同時係兩者嘅混合。布洛赫球入面支箭就係佢嘅狀態：向上係 0，向下係 1，其他位置就係真正嘅量子混合。">A qubit is not just 0 or 1 — it can be a blend of both at once. The arrow inside each Bloch sphere is the qubit's state: up means 0, down means 1, anywhere else means a true quantum blend.</p></div>
-    <div class="lcard"><h3><span class="n">2</span><span data-en="Superposition" data-zh="疊加">Superposition</span></h3>
+    <div class="lcard"><h3><span class="n">2</span><span class="proChip" data-en="Superposition" data-zh="疊加">Superposition</span></h3>
       <p data-en="Drop an H gate on a wire and the qubit spreads across 0 and 1 — the probability bars split 50/50. Measure it 1000 times and the histogram lands roughly half-half, like a perfect coin." data-zh="將 H 閘放上條線，量子位元就會散開橫跨 0 同 1——機率條變成 50/50。測量 1000 次，直方圖會大約一半一半，好似一枚完美嘅銀仔。">Drop an H gate on a wire and the qubit spreads across 0 and 1 — the probability bars split 50/50. Measure it 1000 times and the histogram lands roughly half-half, like a perfect coin.</p></div>
-    <div class="lcard"><h3><span class="n">3</span><span data-en="Entanglement" data-zh="糾纏">Entanglement</span></h3>
+    <div class="lcard"><h3><span class="n">3</span><span class="proChip" data-en="Entanglement" data-zh="糾纏">Entanglement</span></h3>
       <p data-en="H on the top wire plus CNOT links the two qubits into a Bell pair: neither has its own state any more (watch its Bloch arrow shrink), yet measuring one instantly decides the other. Try the Bell preset." data-zh="上面條線放 H 再加 CNOT，兩個量子位元就會連成貝爾對：佢哋各自冇咗獨立狀態（睇住支布洛赫箭縮細），但測量其中一個會即刻決定另一個。試下個 Bell 預設電路。">H on the top wire plus CNOT links the two qubits into a Bell pair: neither has its own state any more (watch its Bloch arrow shrink), yet measuring one instantly decides the other. Try the Bell preset.</p></div>
   </section>
 
   <section id="glossary" class="card" style="margin-top:16px">
-    <h3 data-en="Gate glossary · tap for the math" data-zh="量子閘圖鑑 · 撳入去睇數學">Gate glossary · tap for the math</h3>
+    <h3 class="proChip" data-en="Gate glossary · tap for the math" data-zh="量子閘圖鑑 · 撳入去睇數學">Gate glossary · tap for the math</h3>
     <div class="ggrid" id="ggrid"></div>
   </section>
 
@@ -240,6 +247,10 @@ footer a{color:var(--accent)}
 <div id="toast"></div>
 <script>
 (()=>{"use strict";
+const mglNeedPro=()=>!window.MGLPro||MGLPro.needPro();
+const mglIsPro=()=>!!(window.MGLPro&&MGLPro.isPro());
+const PRO_GATES=new Set(["S","T","Rx","Ry"]);
+
 /* ================= 1. Complex-number engine (original) =================
    A complex number is [re, im]. The 2-qubit state is 4 amplitudes in the
    order |q1 q0> with index = q0 + 2*q1 (q0 = top wire). */
@@ -403,12 +414,12 @@ function renderPalette(){
   paletteEl.innerHTML="";
   for(const t of GATE_ORDER){
     const g=GATES[t],d=document.createElement("div");
-    d.className="gate"+(g.wide?" wide":"")+(t==="CNOT"?" cnot":"")+(armed===t?" armed":"");
+    d.className="gate"+(g.wide?" wide":"")+(t==="CNOT"?" cnot":"")+(PRO_GATES.has(t)?" proGate":"")+(armed===t?" armed":"");
     d.draggable=true;
     d.innerHTML=`<span>${g.sym}${g.sub?`<span style="font-size:10px">${g.sub}</span>`:""}</span><small>${t==="CNOT"?(lang==="zh"?"糾纏":"CNOT"):t}</small>`;
     d.title=lang==="zh"?g.name.zh:g.name.en;
-    d.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/gate",t);});
-    d.addEventListener("click",()=>{armed=armed===t?null:t;renderPalette();
+    d.addEventListener("dragstart",e=>{if(PRO_GATES.has(t)&&!mglNeedPro()){e.preventDefault();return;}e.dataTransfer.setData("text/gate",t);});
+    d.addEventListener("click",()=>{if(PRO_GATES.has(t)&&!mglNeedPro())return;armed=armed===t?null:t;renderPalette();
       if(armed)toast(lang==="zh"?"已選 "+t+"：撳電路空格放置":"Picked "+t+": tap a circuit slot");});
     paletteEl.appendChild(d);
   }
@@ -442,6 +453,7 @@ function renderCircuit(){
   }
 }
 function dropGate(t,row,col,slotEl){
+  if(PRO_GATES.has(t)&&!mglNeedPro())return;
   if(!tryPlace(t,row,col)){
     slotEl.classList.add("shake");setTimeout(()=>slotEl.classList.remove("shake"),350);
     toast(lang==="zh"?"呢格已經有閘":"That slot is occupied");
@@ -453,7 +465,7 @@ const PRESETS=[
   {id:"empty",g:[]},
   {id:"coin",g:[{type:"H",row:0,col:0}]},
   {id:"bell",g:[{type:"H",row:0,col:0},{type:"CNOT",row:"x",col:1}]},
-  {id:"phase",g:[{type:"H",row:0,col:0},{type:"S",row:0,col:1},{type:"H",row:0,col:2}]},
+  {id:"phase",g:[{type:"H",row:0,col:0},{type:"Z",row:0,col:1},{type:"H",row:0,col:2}]},
   {id:"flip",g:[{type:"X",row:1,col:0}]},
 ];
 const PRESET_NAME={empty:{en:"Empty",zh:"清空"},coin:{en:"🪙 Quantum coin",zh:"🪙 量子銀仔"},
@@ -469,6 +481,7 @@ function renderPresets(){
 }
 document.getElementById("clearBtn").onclick=()=>{gates=[];afterEdit();};
 document.getElementById("diceBtn").onclick=()=>{
+  if(!mglNeedPro())return;
   gates=[];const types=GATE_ORDER.filter(t=>t!=="CNOT");
   const n=3+Math.floor(Math.random()*3);
   for(let i=0;i<n;i++){
@@ -485,9 +498,10 @@ document.getElementById("linkBtn").onclick=async()=>{
   catch(e){toast(location.href);}
 };
 document.getElementById("jsonBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:"Quantum Mo",gates:orderedGates()},null,2)],{type:"application/json"});
+  if(!mglNeedPro())return;
+  const blob=new Blob([JSON.stringify({app:"Quantum",gates:orderedGates()},null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="quantum-mo-circuit.json";a.click();URL.revokeObjectURL(a.href);
+  a.download="quantum-circuit.json";a.click();URL.revokeObjectURL(a.href);
 };
 function saveHash(){
   const s=orderedGates().map(g=>g.type+(g.row==="x"?"x":g.row)+g.col).join(",");
@@ -519,9 +533,10 @@ function syncStepUI(){
   stepRange.max=n;stepRange.value=stepCount;
   stepLbl.textContent=`${stepCount} / ${n}`;
 }
-stepRange.addEventListener("input",()=>{stepCount=+stepRange.value;stepLbl.textContent=`${stepCount} / ${orderedGates().length}`;update();});
+stepRange.addEventListener("input",()=>{if(!mglNeedPro()){syncStepUI();return;}stepCount=+stepRange.value;stepLbl.textContent=`${stepCount} / ${orderedGates().length}`;update();});
 let playing=null;
 document.getElementById("playBtn").onclick=function(){
+  if(!playing&&!mglNeedPro())return;
   if(playing){clearInterval(playing);playing=null;this.textContent="▶";return;}
   const n=orderedGates().length;if(!n){toast(lang==="zh"?"電路係空嘅":"Circuit is empty");return;}
   stepCount=0;this.textContent="⏸";
@@ -634,6 +649,7 @@ function bindBlochDrag(cv,i){
 bindBlochDrag(document.getElementById("bloch0"),0);
 bindBlochDrag(document.getElementById("bloch1"),1);
 document.getElementById("pngBtn").onclick=()=>{
+  if(!mglNeedPro())return;
   const a=document.createElement("a");
   const c0=document.getElementById("bloch0"),c1=document.getElementById("bloch1");
   const big=document.createElement("canvas");big.width=620;big.height=300;
@@ -641,7 +657,7 @@ document.getElementById("pngBtn").onclick=()=>{
   const css=getComputedStyle(document.documentElement);
   bctx.fillStyle=css.getPropertyValue("--panel").trim()||"#fff";bctx.fillRect(0,0,620,300);
   bctx.drawImage(c0,10,0,300,300);bctx.drawImage(c1,310,0,300,300);
-  a.href=big.toDataURL("image/png");a.download="quantum-mo-bloch.png";a.click();
+  a.href=big.toDataURL("image/png");a.download="quantum-bloch.png";a.click();
 };
 
 /* ================= 9. 1000-shot sampler ================= */
@@ -659,6 +675,7 @@ function renderShots(counts){
 }
 renderShots([0,0,0,0]);
 document.getElementById("shootBtn").onclick=()=>{
+  if(!mglNeedPro())return;
   const state=currentState(),probs=state.map(cx.abs2),counts=[0,0,0,0];
   for(let s=0;s<1000;s++){
     let r=Math.random(),i=0;
@@ -677,6 +694,7 @@ function renderGlossary(){
       <div class="gn">${lang==="zh"?g.name.zh:g.name.en}</div>
       <div class="gm">${g.math.split("\n")[0]}…</div>`;
     d.onclick=()=>{
+      if(!mglNeedPro())return;
       document.getElementById("gmTitle").textContent=g.sym+(g.sub?" "+g.sub:"")+" · "+(lang==="zh"?g.name.zh:g.name.en);
       document.getElementById("gmMath").textContent=g.math;
       document.getElementById("gmDesc").textContent=lang==="zh"?g.desc.zh:g.desc.en;
@@ -688,6 +706,9 @@ function renderGlossary(){
 document.getElementById("gmClose").onclick=()=>document.getElementById("gmodal").classList.remove("open");
 document.getElementById("gmodal").addEventListener("click",e=>{if(e.target.id==="gmodal")e.target.classList.remove("open");});
 
+for(const id of ["learn","glossary","entWrap","shots"]){
+  document.getElementById(id).addEventListener("click",()=>{if(!mglIsPro())mglNeedPro();});
+}
 /* ================= 11. Boot ================= */
 loadHash();
 applyTheme();
@@ -697,6 +718,131 @@ stepCount=orderedGates().length;
 syncStepUI();
 update();
 })();
+</script>
+<!-- ===== MGL Pro (standard module, paste before </body>) ===== -->
+<style>
+#mglProOverlay{position:fixed;inset:0;background:rgba(20,22,26,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#mglProOverlay.open{display:flex}
+#mglProCard{background:var(--panel,#fff);color:var(--ink,#1c1e22);border:1px solid var(--line,#d8dbe0);border-radius:16px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;position:relative}
+#mglProCard h2{margin:0 0 6px;font-size:22px}
+#mglProCard .mgl-sub{margin:0 0 14px;opacity:.75;font-size:14px;line-height:1.5}
+#mglProCard ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.65}
+#mglProCard .mgl-prices{display:flex;gap:8px;margin:0 0 14px}
+#mglProCard .mgl-price{flex:1;border:1px solid var(--line,#d8dbe0);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+#mglProCard .mgl-price b{display:block;font-size:16px}
+#mglProCard .mgl-buy{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink,#1c1e22);color:var(--panel,#fff);font-size:15px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#mglProCard .mgl-keyrow{display:flex;gap:8px;margin-top:14px}
+#mglProCard input{flex:1;padding:10px;border:1px solid var(--line,#d8dbe0);border-radius:10px;font-size:14px;background:transparent;color:inherit;min-width:0}
+#mglProCard .mgl-unlock{padding:10px 16px;border:1px solid var(--line,#d8dbe0);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#mglProCard .mgl-msg{min-height:18px;font-size:13px;margin-top:8px;opacity:.8}
+#mglProCard .mgl-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}
+</style>
+<div id="mglProOverlay" role="dialog" aria-modal="true">
+  <div id="mglProCard">
+    <button class="mgl-close" id="mglProClose" aria-label="Close">×</button>
+    <h2>MGL Pro</h2>
+    <p class="mgl-sub" id="mglProSub"></p>
+    <ul id="mglProFeatures"></ul>
+    <div class="mgl-prices">
+      <div class="mgl-price"><b>US$9.99</b><span data-mgl="perMonth"></span></div>
+      <div class="mgl-price"><b>US$88</b><span data-mgl="perYear"></span></div>
+      <div class="mgl-price"><b>US$166</b><span data-mgl="lifetime"></span></div>
+    </div>
+    <a class="mgl-buy" id="mglProBuy" href="https://openx-mo.vercel.app/pricing.html" target="_blank" rel="noopener"></a>
+    <div class="mgl-keyrow">
+      <input id="mglProKey" type="text" autocomplete="off" spellcheck="false">
+      <button class="mgl-unlock" id="mglProUnlock"></button>
+    </div>
+    <div class="mgl-msg" id="mglProMsg"></div>
+  </div>
+</div>
+<script>
+window.MGLPro = (function () {
+  var VALIDATE = 'https://openx-mo.vercel.app/api/pro/validate';
+  var KEY = 'mgl-pro-key', TS = 'mgl-pro-validated-at';
+  var pro = false, listeners = [], features = { en: [], zh: [] };
+  var T = {
+    en: { sub: 'One key unlocks Pro in every Mountain Grey Lab tool. Enter the same key in each tool to unlock it there.',
+      perMonth: '/ month', perYear: '/ year', lifetime: 'lifetime', buy: 'Get MGL Pro',
+      keyPh: 'Paste your Pro key', unlock: 'Unlock', checking: 'Checking…',
+      ok: 'Unlocked. Thank you!', bad: 'That key did not validate. Check it and try again.',
+      offline: 'Could not reach the validation server. Try again when online.' },
+    zh: { sub: '一條 key 解鎖所有 Mountain Grey Lab 工具嘅 Pro。喺每個工具輸入同一條 key 即可解鎖。',
+      perMonth: '/ 月', perYear: '/ 年', lifetime: '終身', buy: '購買 MGL Pro',
+      keyPh: '貼上你嘅 Pro key', unlock: '解鎖', checking: '驗證中…',
+      ok: '已解鎖，多謝支持！', bad: '呢條 key 驗證唔到，檢查後再試。',
+      offline: '連唔到驗證伺服器，上線後再試。' }
+  };
+  function lang() {
+    try { var l = localStorage.getItem('openx-lang'); if (l === 'zh' || l === 'en') return l; } catch (e) {}
+    return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function storedKey() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem('openx-pro') || ''; } catch (e) { return ''; }
+  }
+  function setPro(v) {
+    if (pro !== v) { pro = v; listeners.forEach(function (f) { try { f(pro); } catch (e) {} }); }
+  }
+  function validate(key) {
+    return fetch(VALIDATE, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.valid); });
+  }
+  function saveKey(k) {
+    try { localStorage.setItem(KEY, k); localStorage.setItem(TS, String(Date.now())); } catch (e) {}
+  }
+  function init() {
+    var k = storedKey(); if (!k) return;
+    var ts = 0; try { ts = +localStorage.getItem(TS) || 0; } catch (e) {}
+    if (Date.now() - ts < 24 * 3600 * 1000) { setPro(true); return; }
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); }
+      else { try { localStorage.removeItem(KEY); localStorage.removeItem(TS); } catch (e) {} setPro(false); }
+    }).catch(function () { setPro(true); }); // offline grace for an existing key
+  }
+  function render() {
+    var t = T[lang()];
+    document.getElementById('mglProSub').textContent = t.sub;
+    document.querySelectorAll('[data-mgl]').forEach(function (el) { el.textContent = t[el.getAttribute('data-mgl')]; });
+    document.getElementById('mglProBuy').textContent = t.buy;
+    document.getElementById('mglProKey').placeholder = t.keyPh;
+    document.getElementById('mglProUnlock').textContent = t.unlock;
+    var ul = document.getElementById('mglProFeatures'); ul.innerHTML = '';
+    (features[lang()] || []).forEach(function (f) {
+      var li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
+    });
+  }
+  function open() { render(); document.getElementById('mglProOverlay').classList.add('open'); }
+  function close() { document.getElementById('mglProOverlay').classList.remove('open'); }
+  document.getElementById('mglProClose').addEventListener('click', close);
+  document.getElementById('mglProOverlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.getElementById('mglProUnlock').addEventListener('click', function () {
+    var t = T[lang()], msg = document.getElementById('mglProMsg');
+    var k = document.getElementById('mglProKey').value.trim();
+    if (!k) return;
+    msg.textContent = t.checking;
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); msg.textContent = t.ok; setTimeout(close, 700); }
+      else msg.textContent = t.bad;
+    }).catch(function () { msg.textContent = t.offline; });
+  });
+  return {
+    init: init,
+    isPro: function () { return pro; },
+    onChange: function (f) { listeners.push(f); },
+    setFeatures: function (en, zh) { features = { en: en || [], zh: zh || en || [] }; },
+    open: open,
+    needPro: function (fn) { if (pro) { if (fn) fn(); return true; } open(); return false; }
+  };
+})();
+</script>
+<script>
+MGLPro.setFeatures(
+  ['S, T, Rx and Ry gates','Step-by-step playback','Random circuit generator','JSON export','Entanglement measure','Bloch sphere PNG','1000-shot measurement histogram','Gate glossary & learning cards'],
+  ['S、T、Rx、Ry 量子閘','逐步播放','隨機電路生成','JSON 匯出','糾纏度量度','布洛赫球 PNG','1000 次測量直方圖','量子閘圖鑑同學習卡']);
+MGLPro.onChange(function(p){document.body.classList.toggle('mgl-pro',p);});
+MGLPro.init();
 </script>
 </body>
 </html>
